@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juftini top (Kotlin)</title>
+<style>
+:root{--bg:#f5efe0;--ink:#14224d;--face:#fffaf0;--card:#1d3a7a;--card2:#2a4f9c;--gold:#f2b632}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1936;--ink:#f5efe0}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+#app{max-width:480px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:16px}
+h1{margin:0;font-size:30px}
+#hud{display:flex;justify-content:space-between;font-weight:700}
+#hud small{display:block;font-weight:500;font-size:12px;opacity:.7}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.card{aspect-ratio:1;border:3px solid transparent;border-radius:14px;cursor:pointer;font-size:clamp(28px,9vw,44px);padding:0;
+background:repeating-linear-gradient(45deg,var(--card),var(--card) 8px,var(--card2) 8px,var(--card2) 16px)}
+.card.on{background:var(--face);border-color:var(--card)}
+.card.ok{border-color:var(--gold)}
+button.go{font:inherit;font-weight:700;font-size:18px;background:var(--gold);color:#2a1d00;border:0;border-radius:14px;padding:14px 28px;cursor:pointer}
+#overlay{position:fixed;inset:0;background:rgba(15,25,54,.88);color:#f5efe0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+#overlay h2{font-size:34px;margin:0 0 8px}
+#overlay p{margin:0 0 22px;font-size:18px}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div id="app">
+  <h1>Juftini top</h1>
+  <div id="hud">
+    <div><small>Yurish</small><span id="moves">0</span></div>
+    <div><small>Vaqt</small><span id="time">0:00</span></div>
+    <div><small>Rekord</small><span id="best">–</span></div>
+  </div>
+  <div id="grid"></div>
+  <button class="go" id="restart">Qaytadan boshlash</button>
+</div>
+<div id="overlay" class="hide">
+  <h2>Barakalla!</h2>
+  <p id="result"></p>
+  <button class="go" id="again">Qayta oʻynash</button>
+</div>
+<script src="juft.js"></script>
+</body>
+</html>
